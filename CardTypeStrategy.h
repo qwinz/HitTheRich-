@@ -2,21 +2,45 @@
 #include <vector>
 #include "Card.h"
 #include "Constants.h"
+#include <unordered_map>
 class CardTypeStrategy
 {
 public:
-	virtual bool checkCardType(const std::vector<Card>& cards) = 0;
+	virtual bool checkCardType(const CardVectorRef cards) = 0;
 	virtual Constants::CARDTYPE getType() = 0;
+//protected:
+	const std::unordered_map<char, int> cardCount(const CardVectorRef cards) const;
 };
 class RocketStrategy : public CardTypeStrategy
 {
-	bool checkCardType(const std::vector<Card>& cards) override;
+public:
+	bool checkCardType(const CardVectorRef cards) override;
 	Constants::CARDTYPE getType() override;
 };
-//class BombStrategy : public CardTypeStrategy {};
-//class SingleStrategy : public CardTypeStrategy {};
-//class PairStrategy : public CardTypeStrategy {};
-//class TrioStrategy : public CardTypeStrategy {};
+class BombStrategy : public CardTypeStrategy
+{
+public:
+	bool checkCardType(const CardVectorRef cards) override;
+	Constants::CARDTYPE getType() override;
+};
+class SingleStrategy : public CardTypeStrategy
+{
+public:
+	bool checkCardType(const CardVectorRef cards) override;
+	Constants::CARDTYPE getType() override;
+};
+class PairStrategy : public CardTypeStrategy
+{
+public:
+	bool checkCardType(const CardVectorRef cards) override;
+	Constants::CARDTYPE getType() override;
+};
+class TrioStrategy : public CardTypeStrategy
+{
+public:
+	bool checkCardType(const CardVectorRef cards) override;
+	Constants::CARDTYPE getType() override;
+};
 //class TrioWithSingleStrategy : public CardTypeStrategy {};
 //class TrioWithPairStrategy : public CardTypeStrategy {};
 //class StraightrStrategy : public CardTypeStrategy {};

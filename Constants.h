@@ -4,7 +4,10 @@
 #include <map>
 namespace Constants
 {
-	constexpr std::array<char, 13> RANKS = { '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A' };
+
+	constexpr char BIG_JOKER{ 'D' };
+	constexpr char SMALL_JOKER{ 'X' };
+	constexpr std::array<char, 15> RANKS = { '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A', BIG_JOKER, SMALL_JOKER };
 	constexpr std::array<std::string_view, 4> SUITS = { "※","◇", "○", "●" };
 	enum class CARDTYPE
 	{

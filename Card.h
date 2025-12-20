@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
+#include <vector>
 #include "Constants.h"
 class Card
 {
@@ -15,5 +16,6 @@ private:
 	std::string_view m_suit{};
 	Constants::CARD_VALUE m_value;
 };
+using CardVectorRef = std::vector<Card>&;
 std::ostream& operator<<(std::ostream& os, const Card& card);
 
