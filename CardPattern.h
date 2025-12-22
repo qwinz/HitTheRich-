@@ -11,7 +11,7 @@ public:
 	int length;           // 长度（顺子/连对/飞机的连续长度）
 	Constants::CARD_VALUE mainValue;    // 主牌值（比较大小的基准）
 	Constants::CARD_VALUE kickerValue;  // 副牌值（三带一、四带二中的附加牌）
-	int cardCount;        // 总牌数
+	int getCardCount;        // 总牌数
 
 	// 构造函数
 	CardPattern(

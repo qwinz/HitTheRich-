@@ -2,9 +2,9 @@
 
 Card::Card(char rank, std::string_view suit) : m_rank(rank), m_suit(suit)
 {
-	m_value = getRankFromValue(m_rank);
+	m_value = getValueFromRank(m_rank);
 }
-const Constants::CARD_VALUE Card::getRankFromValue(char rank) const
+const Constants::CARD_VALUE Card::getValueFromRank(char rank)
 {
 	switch (rank)
 	{
@@ -15,7 +15,7 @@ const Constants::CARD_VALUE Card::getRankFromValue(char rank) const
 	case '7': return Constants::CARD_VALUE::CARD_7;
 	case '8': return Constants::CARD_VALUE::CARD_8;
 	case '9': return Constants::CARD_VALUE::CARD_9;
-	case '10': return Constants::CARD_VALUE::CARD_10;
+	case 'T': return Constants::CARD_VALUE::CARD_10;
 	case 'J': return Constants::CARD_VALUE::CARD_J;
 	case 'Q': return Constants::CARD_VALUE::CARD_Q;
 	case 'K': return Constants::CARD_VALUE::CARD_K;
@@ -30,9 +30,25 @@ const Constants::CARD_VALUE Card::getRankFromValue(char rank) const
 		return Constants::CARD_VALUE::CARD_0;
 	}
 }
+
 const char Card::getRank() const
 {
 	return m_rank;
+}
+
+const bool Card::operator>(const Card& other) const
+{
+	return m_value > other.m_value;
+}
+
+const bool Card::operator<(const Card& other) const
+{
+	return m_value < other.m_value;
+}
+
+const bool Card::operator!=(const Card& other) const
+{
+	return m_value != other.m_value;
 }
 
 const std::string_view Card::getSuit() const
